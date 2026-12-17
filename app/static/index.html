@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>Service Usage Analytics</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <script src="/static/dashboard.js" defer></script>
+</head>
+<body>
+  <main class="page-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">PLATFORM OPERATIONS</p>
+        <h1>Service usage</h1>
+        <p class="subtitle">A clear view of traffic, reliability, and cost across your services.</p>
+      </div>
+      <label class="filter-control" for="service-filter">
+        <span>Service</span>
+        <select id="service-filter" aria-label="Filter by service">
+          <option value="">All services</option>
+        </select>
+      </label>
+    </header>
+
+    <section class="quality-banner" id="quality-banner" aria-live="polite" hidden>
+      <span class="banner-icon" aria-hidden="true">!</span>
+      <div><strong id="quality-heading">Data quality review</strong><p id="quality-summary"></p></div>
+      <a href="#quality-section">Review records</a>
+    </section>
+
+    <section class="kpi-grid" aria-label="Usage summary">
+      <article class="kpi-card"><div class="kpi-label">Total requests <span class="kpi-symbol blue">↗</span></div><strong id="total-requests">—</strong><p>Requests in selected scope</p></article>
+      <article class="kpi-card"><div class="kpi-label">Total errors <span class="kpi-symbol amber">!</span></div><strong id="total-errors">—</strong><p><span id="error-rate">—</span> error rate</p></article>
+      <article class="kpi-card"><div class="kpi-label">Usage cost <span class="kpi-symbol green">$</span></div><strong id="total-cost">—</strong><p>USD, excluding invalid costs</p></article>
+    </section>
+
+    <section class="charts-grid" aria-label="Daily usage trends">
+      <article class="panel chart-panel">
+        <div class="panel-heading"><div><h2>Traffic and errors</h2><p>Daily request and error totals</p></div><span class="period-label">OCT 2026</span></div>
+        <div class="chart-wrap"><canvas id="traffic-chart" aria-label="Daily requests and errors chart"></canvas></div>
+      </article>
+      <article class="panel chart-panel">
+        <div class="panel-heading"><div><h2>Usage cost</h2><p>Daily cost in USD</p></div><span class="period-label">OCT 2026</span></div>
+        <div class="chart-wrap"><canvas id="cost-chart" aria-label="Daily usage cost chart"></canvas></div>
+      </article>
+    </section>
+
+    <section class="panel quality-panel" id="quality-section">
+      <div class="panel-heading"><div><h2>Data quality</h2><p>Source rows stay available; flagged rows are handled using the displayed rules.</p></div><span class="issue-count" id="issue-count">Loading…</span></div>
+      <div class="quality-rules">
+        <span>Exact duplicate extras are excluded from totals</span>
+        <span>Negative costs are excluded from cost totals</span>
+        <span>Service spelling variants stay separate</span>
+        <span>Missing latency does not affect request or error totals</span>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Source row</th><th>Date</th><th>Service</th><th>Issue</th><th>Calculation</th></tr></thead>
+          <tbody id="quality-rows"><tr><td colspan="5" class="empty-state">Loading quality report…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+    <footer>Source data: <code>data/service-usage.json</code> · Records are sorted by date.</footer>
+  </main>
+</body>
+</html>
